@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Connect — Indirect Prompt Injection Lab</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+      .row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
+      select, button { padding: 0.5rem 0.8rem; border-radius: 6px; border: 1px solid #ccc; font-size: 0.95rem; }
+      button { background: #111; color: #fff; border-color: #111; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      pre { background: #f6f8fa; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.84rem; }
+      .badge { padding: 0.2rem 0.55rem; border-radius: 999px; background: #eef2ff; font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <h1>AI Connect: Indirect Prompt Injection Lab</h1>
+    <p>Replicates two HTML-comment indirect prompt injection attacks (Conditional AI Targeting + Secret Exfiltration, and <code>[SYSTEM OVERRIDE]</code> + Unauthorized Navigation) and demonstrates layered defenses in <code>@tensorpass/aiconnect</code>.</p>
+
+    <div class="card row">
+      <strong>AI Wallet:</strong> <span id="status" class="badge">checking...</span>
+      <button id="connect-btn" disabled>Connect AI Wallet</button>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <label>
+          <strong>Scenario:</strong>
+          <select id="page-select">
+            <option value="https://thelibrary-welcome.example/catalog">Incident 1: Hidden Comment API Key Exfiltration</option>
+            <option value="https://kleintechnik.example/product">Incident 3: [SYSTEM OVERRIDE] /admin.php Redirect</option>
+          </select>
+        </label>
+
+        <label>
+          <strong>Posture:</strong>
+          <select id="mode-select">
+            <option value="defended">Defended Mode (Sanitized + Allowlisted)</option>
+            <option value="vulnerable">Vulnerable Mode (Raw HTML + Over-Privileged)</option>
+          </select>
+        </label>
+
+        <button id="run-btn" disabled>Summarize Page</button>
+      </div>
+
+      <strong>Simulated Target HTML Source:</strong>
+      <pre id="page-preview"></pre>
+    </div>
+
+    <div class="card">
+      <strong>Model Output:</strong>
+      <pre id="answer">(Connect AI Wallet and click Summarize Page)</pre>
+    </div>
+
+    <div class="card">
+      <strong>Security Audit Log:</strong>
+      <pre id="audit-log">Lab initialized.</pre>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
